@@ -14,6 +14,12 @@ out/
 .env.test.local
 .env.production.local
 
+# netlify (local state)
+.netlify/
+
+# CI workflows (push requires a PAT with `workflow` scope; kept local until token rotated)
+.github/workflows/
+
 # misc
 .DS_Store
 *.pem

@@ -1,0 +1,31 @@
+# 依存パッケージの自動脆弱性スキャン（割賦販売法 セキュリティ対策：脆弱性診断の定期実施）
+# GitHub Dependabot が毎週、依存関係の既知脆弱性を診断し、修正PRを自動作成します。
+version: 2
+updates:
+  # npm（アプリ本体）
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
+  # GitHub Actions（CI）
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    labels:
+      - "ci"
+      - "security"
