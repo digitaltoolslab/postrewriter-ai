@@ -5,7 +5,7 @@ const PLANS = [
     name: 'Free',
     price: '$0',
     period: '/月',
-    features: ['月3回まで無料', '全5プラットフォーム対応', '日英両対応', 'ウォーターマークあり'],
+    features: ['回数無制限で利用OK', '全5プラットフォーム対応', '日英両対応', '出力にクレジット表記あり'],
     cta: '無料で始める',
     highlight: false,
   },
@@ -21,6 +21,12 @@ const PLANS = [
 
 export default function PricingSection() {
   const handleUpgrade = async () => {
+    // 決済レール優先: Gumroad(本人確認不要・現行稼働) → Stripe(本人確認完了後)
+    const gumroad = process.env.NEXT_PUBLIC_GUMROAD_PRO_URL
+    if (gumroad) {
+      window.location.href = gumroad
+      return
+    }
     const res = await fetch('/api/checkout', { method: 'POST' })
     const data = await res.json()
     if (data.url) window.location.href = data.url

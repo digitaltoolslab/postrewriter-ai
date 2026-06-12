@@ -4,6 +4,7 @@ import { useState } from 'react'
 import RewriterForm from '@/components/RewriterForm'
 import ResultsPanel from '@/components/ResultsPanel'
 import PricingSection from '@/components/PricingSection'
+import LicenseActivation from '@/components/LicenseActivation'
 
 export default function Home() {
   const [results, setResults] = useState<Record<string, string> | null>(null)
@@ -27,7 +28,7 @@ export default function Home() {
             X・Instagram・LinkedIn・Threads・TikTok用の投稿を一瞬で生成します。
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-400 mb-10">
-            {['⚡ 30秒で生成', '🌍 日英両対応', '📋 ワンクリックコピー', '🆓 無料3回/月'].map(f => (
+            {['⚡ 30秒で生成', '🌍 日英両対応', '📋 ワンクリックコピー', '🆓 無料で使い放題'].map(f => (
               <span key={f} className="bg-gray-800 px-3 py-1.5 rounded-full">{f}</span>
             ))}
           </div>
@@ -67,6 +68,9 @@ export default function Home() {
 
       {/* Pricing */}
       <PricingSection />
+
+      {/* License activation (Gumroad購入者の解錠) */}
+      <LicenseActivation />
 
       {/* Footer */}
       <footer className="border-t border-gray-800 py-8 text-center text-gray-500 text-sm">

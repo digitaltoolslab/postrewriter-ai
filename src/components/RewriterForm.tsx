@@ -15,15 +15,6 @@ export default function RewriterForm({ onResults, onLoading }: Props) {
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(['X (Twitter)', 'Instagram'])
   const [tone, setTone] = useState('プロフェッショナル')
   const [language, setLanguage] = useState<'ja' | 'en' | 'both'>('ja')
-  const FREE_LIMIT = 3
-  const [usageCount, setUsageCount] = useState(() => {
-    if (typeof window === 'undefined') return 0
-    const stored = localStorage.getItem('rewriter_usage')
-    if (!stored) return 0
-    const { count, month } = JSON.parse(stored)
-    const currentMonth = new Date().toISOString().slice(0, 7)
-    return month === currentMonth ? count : 0
-  })
 
   const togglePlatform = (p: string) => {
     setSelectedPlatforms(prev =>
@@ -34,10 +25,6 @@ export default function RewriterForm({ onResults, onLoading }: Props) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!content.trim() || selectedPlatforms.length === 0) return
-    if (usageCount >= FREE_LIMIT) {
-      alert('無料枠（月3回）を使い切りました。Proプランにアップグレードしてください。')
-      return
-    }
 
     onLoading(true)
     try {
@@ -47,13 +34,11 @@ export default function RewriterForm({ onResults, onLoading }: Props) {
         body: JSON.stringify({ content, platforms: selectedPlatforms, tone, language }),
       })
       const data = await res.json()
+      if (!res.ok || !data.results) {
+        alert(data.error || 'エラーが発生しました。もう一度お試しください。')
+        return
+      }
       onResults(data.results)
-      const newCount = usageCount + 1
-      setUsageCount(newCount)
-      localStorage.setItem('rewriter_usage', JSON.stringify({
-        count: newCount,
-        month: new Date().toISOString().slice(0, 7),
-      }))
     } catch {
       alert('エラーが発生しました。もう一度お試しください。')
     } finally {
@@ -66,7 +51,7 @@ export default function RewriterForm({ onResults, onLoading }: Props) {
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-bold">コンテンツを変換する</h2>
         <span className="text-sm text-gray-400 bg-gray-800 px-3 py-1 rounded-full">
-          無料枠: {FREE_LIMIT - usageCount}/{FREE_LIMIT}
+          無料で使い放題（出力に小さなクレジット付き）
         </span>
       </div>
 

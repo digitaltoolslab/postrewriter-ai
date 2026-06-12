@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { NextRequest, NextResponse } from 'next/server'
+import { verifyPro, PRO_COOKIE } from '@/lib/pro'
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
@@ -11,20 +12,42 @@ const PLATFORM_INSTRUCTIONS: Record<string, string> = {
   'TikTok': '動画の概要・台本として使える形式。フック（最初の3秒で伝えること）を明記。箇条書きで構成。150〜300字。',
 }
 
+const VALID_PLATFORMS = Object.keys(PLATFORM_INSTRUCTIONS)
+const MAX_CONTENT_LENGTH = 6000
+
 export async function POST(req: NextRequest) {
-  const { content, platforms, tone, language } = await req.json()
+  const body = await req.json().catch(() => null)
+  if (!body) {
+    return NextResponse.json({ error: 'リクエストが不正です。' }, { status: 400 })
+  }
+  const { content, platforms, tone, language } = body
+
+  // 入力検証（過大入力によるAPIコスト膨張・不正入力を抑止）
+  if (typeof content !== 'string' || !content.trim()) {
+    return NextResponse.json({ error: 'コンテンツを入力してください。' }, { status: 400 })
+  }
+  if (content.length > MAX_CONTENT_LENGTH) {
+    return NextResponse.json({ error: `コンテンツが長すぎます（最大${MAX_CONTENT_LENGTH}文字）。` }, { status: 400 })
+  }
+  const selected: string[] = Array.isArray(platforms)
+    ? platforms.filter((p: unknown): p is string => typeof p === 'string' && VALID_PLATFORMS.includes(p))
+    : []
+  if (selected.length === 0) {
+    return NextResponse.json({ error: '変換先プラットフォームを選択してください。' }, { status: 400 })
+  }
+  const safeTone = typeof tone === 'string' && tone.trim() ? tone.trim().slice(0, 40) : 'プロフェッショナル'
 
   const langInstruction =
     language === 'both' ? '日本語版と英語版の両方を生成してください。'
     : language === 'en' ? '英語で生成してください。'
     : '日本語で生成してください。'
 
-  const platformInstructions = platforms
+  const platformInstructions = selected
     .map((p: string) => `【${p}】\n${PLATFORM_INSTRUCTIONS[p] ?? '適切な形式で。'}`)
     .join('\n\n')
 
   const systemPrompt = `あなたはプロのSNSマーケターです。
-トーン：${tone}
+トーン：${safeTone}
 ${langInstruction}
 
 各プラットフォームの特性に合わせてコンテンツを最適化してください。
@@ -41,7 +64,7 @@ ${platformInstructions}
 
 出力形式（JSONのみ）：
 {
-  ${platforms.map((p: string) => `"${p}": "投稿テキスト"`).join(',\n  ')}
+  ${selected.map((p: string) => `"${p}": "投稿テキスト"`).join(',\n  ')}
 }`
 
   const message = await client.messages.create({
@@ -53,19 +76,46 @@ ${platformInstructions}
 
   const rawText = message.content[0].type === 'text' ? message.content[0].text : ''
 
-  // トークン使用量をログに記録（コスト計算用）
+  // トークン使用量をログに記録（コスト計算用）。NEXT_PUBLIC_URL未設定時は自己fetchをスキップ。
   const usage = message.usage
-  await fetch(`${process.env.NEXT_PUBLIC_URL}/api/admin/usage-log`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      inputTokens: usage.input_tokens,
-      outputTokens: usage.output_tokens,
-    }),
-  }).catch(() => {}) // ログ失敗しても本体は止めない
+  if (process.env.NEXT_PUBLIC_URL) {
+    await fetch(`${process.env.NEXT_PUBLIC_URL}/api/admin/usage-log`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        inputTokens: usage.input_tokens,
+        outputTokens: usage.output_tokens,
+      }),
+    }).catch(() => {}) // ログ失敗しても本体は止めない
+  }
 
   const jsonMatch = rawText.match(/\{[\s\S]*\}/)
-  const results = jsonMatch ? JSON.parse(jsonMatch[0]) : {}
+  let parsed: Record<string, unknown> = {}
+  if (jsonMatch) {
+    try {
+      parsed = JSON.parse(jsonMatch[0])
+    } catch {
+      parsed = {}
+    }
+  }
 
-  return NextResponse.json({ results })
+  // 値を必ず文字列へ正規化（オブジェクト/配列が混じるとフロントが実行時クラッシュするため）＋選択キーのみ採用
+  const results: Record<string, string> = {}
+  for (const k of selected) {
+    const v = parsed[k]
+    results[k] =
+      typeof v === 'string' ? v : v == null ? '' : Array.isArray(v) ? v.join('\n') : JSON.stringify(v)
+  }
+
+  // Pro判定: 決済(Gumroadライセンス or Stripe)成功後に /api/pro/activate が付与する署名付きクッキー pr_pro を検証。
+  const isPro = verifyPro(req.cookies.get(PRO_COOKIE)?.value)
+  if (!isPro) {
+    const url = process.env.NEXT_PUBLIC_URL || 'https://heroic-licorice-67b225.netlify.app'
+    const credit = `\n\n— ✨ Powered by PostRewriter AI（1記事→5SNSに自動変換 / 無料）→ ${url}`
+    for (const k of Object.keys(results)) {
+      if (results[k]) results[k] += credit
+    }
+  }
+
+  return NextResponse.json({ results, isPro })
 }
