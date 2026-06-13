@@ -9,6 +9,7 @@ import LicenseActivation from '@/components/LicenseActivation'
 export default function Home() {
   const [results, setResults] = useState<Record<string, string> | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [isPro, setIsPro] = useState(false)
 
   return (
     <main>
@@ -37,14 +38,14 @@ export default function Home() {
 
       {/* Tool */}
       <section className="max-w-4xl mx-auto px-4 py-12">
-        <RewriterForm onResults={setResults} onLoading={setIsLoading} />
+        <RewriterForm onResults={(r, pro) => { setResults(r); setIsPro(!!pro) }} onLoading={setIsLoading} />
         {isLoading && (
           <div className="mt-8 flex items-center justify-center gap-3 text-gray-400">
             <div className="w-5 h-5 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
             <span>Claude AIが生成中...</span>
           </div>
         )}
-        {results && !isLoading && <ResultsPanel results={results} />}
+        {results && !isLoading && <ResultsPanel results={results} isPro={isPro} />}
       </section>
 
       {/* How it works */}

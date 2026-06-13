@@ -6,7 +6,7 @@ const PLATFORMS = ['X (Twitter)', 'Instagram', 'LinkedIn', 'Threads', 'TikTok']
 const TONES = ['プロフェッショナル', 'カジュアル', '教育的', 'ユーモア']
 
 interface Props {
-  onResults: (results: Record<string, string>) => void
+  onResults: (results: Record<string, string>, isPro?: boolean) => void
   onLoading: (loading: boolean) => void
 }
 
@@ -38,7 +38,7 @@ export default function RewriterForm({ onResults, onLoading }: Props) {
         alert(data.error || 'エラーが発生しました。もう一度お試しください。')
         return
       }
-      onResults(data.results)
+      onResults(data.results, data.isPro)
     } catch {
       alert('エラーが発生しました。もう一度お試しください。')
     } finally {
