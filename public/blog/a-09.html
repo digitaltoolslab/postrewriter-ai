@@ -1,0 +1,124 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPTのプロンプトの作り方・コツを初心者向けに解説。「思った答えが返ってこない」を直す4つの型 | Digital Tools Lab</title>
+<meta name="description" content="」以降をコピペ。">
+<link rel="canonical" href="https://heroic-licorice-67b225.netlify.app/blog/a-09.html">
+<meta property="og:title" content="ChatGPTのプロンプトの作り方・コツを初心者向けに解説。「思った答えが返ってこない」を直す4つの型"><meta property="og:description" content="」以降をコピペ。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://heroic-licorice-67b225.netlify.app/blog/a-09.html">
+<meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box;} body{margin:0;font-family:'Hiragino Kaku Gothic ProN','Meiryo','Yu Gothic',sans-serif;color:#1f2430;line-height:1.85;background:#faf9fe;}
+a{color:#6d4ef0;} .wrap{max-width:760px;margin:0 auto;padding:0 18px;}
+header.site{background:linear-gradient(135deg,#2d1b4e,#1a1030);color:#fff;padding:14px 0;position:sticky;top:0;z-index:5;}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;}
+header.site a{color:#fff;text-decoration:none;font-weight:700;}
+header.site .nav a{color:#cdbff7;font-weight:500;margin-left:16px;font-size:14px;}
+h1{font-size:30px;line-height:1.4;color:#2d1b4e;margin:28px 0 8px;}
+h2{font-size:22px;color:#3a2363;border-left:6px solid #6d4ef0;padding-left:12px;margin-top:34px;}
+h3{font-size:18px;color:#4a2a86;margin-top:24px;}
+article img{max-width:100%;height:auto;border-radius:10px;}
+blockquote{background:#f3f0fb;border-left:4px solid #b9a6f5;margin:16px 0;padding:10px 16px;color:#444;border-radius:0 8px 8px 0;}
+table{border-collapse:collapse;width:100%;margin:14px 0;} th,td{border:1px solid #ddd6f3;padding:8px 10px;font-size:15px;} th{background:#2d1b4e;color:#fff;}
+code{background:#efeafc;padding:2px 6px;border-radius:5px;font-size:14px;}
+pre{background:#1a1030;color:#eee;padding:14px;border-radius:10px;overflow:auto;font-size:13px;}
+pre code{background:none;color:#eee;}
+.meta{color:#8a85a6;font-size:13px;margin-bottom:10px;}
+.cta{background:linear-gradient(135deg,#6d4ef0,#4a2a86);color:#fff;border-radius:16px;padding:22px;margin:36px 0;}
+.cta h3{color:#fff;margin:0 0 10px;}
+.cta a.btn{display:inline-block;background:#fff;color:#3a2363;font-weight:800;padding:11px 20px;border-radius:999px;text-decoration:none;margin:6px 8px 0 0;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 40px;}
+@media(max-width:600px){.cards{grid-template-columns:1fr;}}
+.card{background:#fff;border:1px solid #e9e4f7;border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:.15s;}
+.card:hover{border-color:#6d4ef0;box-shadow:0 6px 20px rgba(109,78,240,.12);}
+.card h3{margin:0 0 6px;font-size:16px;color:#2d1b4e;}
+.card p{margin:0;font-size:13px;color:#6b6685;}
+.hero{padding:40px 0 8px;} .hero h1{font-size:34px;border:none;padding:0;}
+.hero p{font-size:17px;color:#55506e;}
+footer.site{margin-top:40px;background:#1a1030;color:#b3a9d6;padding:24px 0;font-size:13px;text-align:center;}
+footer.site a{color:#cdbff7;}
+</style></head><body>
+<header class="site"><div class="wrap"><a href="/blog/">Digital Tools Lab</a><nav class="nav"><a href="/blog/">記事一覧</a><a href="https://heroic-licorice-67b225.netlify.app" target="_blank">無料ツール</a><a href="https://digitaltoolsjp.gumroad.com" target="_blank">教材ストア</a></nav></div></header>
+<main class="wrap"><article><h1>ChatGPTのプロンプトの作り方・コツを初心者向けに解説。「思った答えが返ってこない」を直す4つの型</h1><p class="meta">Digital Tools Lab</p><p>」以降をコピペ。
+推奨タグ：#ChatGPT #プロンプト #AI活用 #初心者 #プロンプトエンジニアリング #副業
+内部リンク：¥300お試し(/l/uivrni)／¥980完全版(/l/hkbnzj)／無料カレンダー(/l/vthhvg)
+売り切り方針のため「返金保証」表現は入れない。煽り・誇大表現なし、誠実トーン厳守。既存note④（コピペ集）と重複させず、本記事は「作り方の原理」に寄せる。</p>
+<p>---本文ここから---</p>
+<h1>ChatGPTのプロンプトの作り方・コツを初心者向けに解説。「思った答えが返ってこない」を直す4つの型</h1>
+<p>「ChatGPTを使ってみたけど、なんだかぼんやりした答えしか返ってこない」
+「人によっては魔法みたいに使いこなしているのに、自分がやると当たり障りのない文章ばかり」</p>
+<p>その差は、才能でもセンスでもありません。<strong>指示（プロンプト）の作り方を知っているかどうか</strong>だけです。</p>
+<p>この記事では、コピペできる完成プロンプトを並べるのではなく、<strong>「なぜそのプロンプトが効くのか」という原理</strong>を初心者向けに解説します。原理が分かれば、テンプレに頼らず、自分の用途に合わせていくらでも作れるようになります。</p>
+<hr>
+<h2>大前提：ChatGPTは「察してくれない優秀な新人」</h2>
+<p>まずイメージを変えましょう。ChatGPTは、知識は豊富だけれど<strong>あなたの事情を何も知らない、入社初日の新人</strong>だと思ってください。</p>
+<p>新人に「いい感じの投稿を書いといて」と言っても、いいものは出てきませんよね。誰向けに、何のために、どんなトーンで書くのか——人間なら空気で察してくれる部分を、AIには<strong>全部言葉にして渡す</strong>必要があります。</p>
+<p>裏を返せば、伝えるべき情報さえ揃えれば、出力は一気に良くなります。その「伝えるべき情報」が、次の4つです。</p>
+<hr>
+<h2>良いプロンプトを作る4つの型：役割・目的・制約・例示</h2>
+<h3>① 役割（誰として答えてほしいか）</h3>
+<p>最初に「あなたは〇〇です」と立場を与えます。同じ質問でも、立場を決めるだけで答えの専門性と切り口が変わります。</p>
+<ul>
+<li>✕「副業について教えて」</li>
+<li>◯「あなたは副業初心者を100人指導してきたアドバイザーです。これから始める会社員向けに副業について教えてください」</li>
+</ul>
+<p>役割は、AIに<strong>どの引き出しから答えを取り出すか</strong>を指定する作業だと考えてください。</p>
+<h3>② 目的（何のための文章か）</h3>
+<p>「これを使って最終的に何をしたいのか」を伝えます。目的が分かると、AIは自然とそれに最適な形に寄せてくれます。</p>
+<ul>
+<li>✕「この文章を直して」</li>
+<li>◯「この文章を、Xで保存・シェアされることを目的に、読者が続きを読みたくなる形に直して」</li>
+</ul>
+<p>「直して」だけでは“何を基準に直すか”が無いので、ブレます。<strong>ゴールを言葉にする</strong>のがコツです。</p>
+<h3>③ 制約（条件・ルール）</h3>
+<p>文字数・トーン・形式・禁止事項などの「枠」を決めます。ここが、ぼんやりした出力を実用レベルに引き上げる一番のポイントです。</p>
+<ul>
+<li>文字数：「140字以内で」</li>
+<li>トーン：「丁寧すぎず、友人に話すような口調で」</li>
+<li>形式：「箇条書き5つ＋最後に一言」</li>
+<li>禁止：「絵文字は使わない」「煽り表現は避ける」</li>
+</ul>
+<p>制約が無いと、AIは“平均的で無難なもの”を返します。<strong>枠を決めるほど、あなた専用の答え</strong>に近づきます。</p>
+<h3>④ 例示（見本を見せる）</h3>
+<p>これが初心者と中級者を分ける一手です。「こういう感じで」と<strong>見本を1つ渡す</strong>だけで、精度が劇的に上がります。</p>
+<blockquote>
+<p>「次のトーンに合わせて書いてください。見本：『正直、最初の1ヶ月は1円も稼げませんでした。でも〜』」</p>
+</blockquote>
+<p>人間でも、口で10回説明されるより見本を1つ見せられた方が早いですよね。AIも同じです。あなたの過去の投稿を1つ貼るだけで、“あなたらしさ”を真似てくれます。</p>
+<hr>
+<h2>さらに効かせる2つのコツ</h2>
+<p><strong>1. 一度で完璧を狙わず「会話で詰める」</strong>
+最初の出力は下書きです。「もっと具体例を足して」「3案目をベースに短く」と追記して育てるのが正解。一発勝負だと思わないでください。</p>
+<p><strong>2. 丸投げせず「最後は自分で一手間」</strong>
+AIの出力に、あなたの実体験や数字を足すと、AIっぽさが消えて“あなたの言葉”になります。AIは下書き役、仕上げは人間——この役割分担が、読まれる発信のコツです。</p>
+<hr>
+<h2>まとめ：4つを足すだけ</h2>
+<p>おさらいです。良いプロンプトは、</p>
+<p><strong>役割（誰として）＋目的（何のため）＋制約（どんな条件で）＋例示（こんな感じで）</strong></p>
+<p>これを意識して言葉を足すだけ。最初は1つずつでも構いません。慣れれば数秒で組み立てられるようになります。</p>
+<hr>
+<h2>「原理は分かった。でも毎回作るのは面倒」という人へ</h2>
+<p>正直に言うと、原理が分かっても<strong>毎回ゼロから組み立てるのは地味に面倒</strong>です。投稿のたびに役割や制約を考えるくらいなら、その時間で1本投稿したいですよね。</p>
+<p>そこで、上の4つの型を<strong>あらかじめ組み込んで、<code>【　】</code>を埋めるだけで使える形</strong>に整えたプロンプト集を用意しています。</p>
+<ul>
+<li><p>まずは<strong>厳選20個を¥300でお試し</strong>（コーヒー1杯以下・コピペですぐ使えます）
+▶ AI投稿プロンプト厳選20【お試し版】¥300
+<a href="https://digitaltoolsjp.gumroad.com/l/uivrni">https://digitaltoolsjp.gumroad.com/l/uivrni</a></p>
+</li>
+<li><p>相性が良ければ、ネタ出し・文章改善・各SNS最適化・収益化まで網羅した**完全版100選（¥980）**へ
+▶ AI投稿プロンプト100選【完全版】¥980
+<a href="https://digitaltoolsjp.gumroad.com/l/hkbnzj">https://digitaltoolsjp.gumroad.com/l/hkbnzj</a></p>
+</li>
+</ul>
+<p>いずれもダウンロード形式のデジタル商品です。中身や使い方で気になる点があれば、購入前にメッセージで気軽に聞いてください。分かる範囲で誠実にお答えします。</p>
+<p>そして「そもそも何を投稿するか」が決まらない方は、まず無料の投稿ネタ集からどうぞ。</p>
+<p>▶ 【無料】SNS投稿ネタ30日分カレンダー
+<a href="https://digitaltoolsjp.gumroad.com/l/vthhvg">https://digitaltoolsjp.gumroad.com/l/vthhvg</a></p>
+<p>今日の1投稿から、「役割・目的・制約・例示」を1つだけでも足してみてください。返ってくる答えが変わるはずです。</p>
+<div class="cta">
+  <h3>発信・仕事をもっとラクに</h3>
+  <p>記事やメモを貼るだけで5つのSNS向け投稿を自動生成する無料ツール、すぐ使える実用教材をご用意しています。</p>
+  <a class="btn" href="https://heroic-licorice-67b225.netlify.app" target="_blank" rel="noopener">無料ツールPostRewriterを使う →</a>
+  <a class="btn" href="https://digitaltoolsjp.gumroad.com" target="_blank" rel="noopener">実用デジタル教材を見る →</a>
+  </div><p><a href="/blog/">← 記事一覧へ戻る</a></p></article></main>
+<footer class="site"><div class="wrap">Digital Tools Lab ｜ AI×副業・SNS発信をラクにする ｜ <a href="https://heroic-licorice-67b225.netlify.app">PostRewriter</a> ・ <a href="https://digitaltoolsjp.gumroad.com">教材ストア</a><br>&copy; 2026 Digital Tools Lab</div></footer>
+</body></html>
