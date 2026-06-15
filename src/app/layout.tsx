@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: 'PostRewriter AI',
     description: '1記事を5プラットフォーム向けに自動変換するAIツール',
     type: 'website',
-  }
+  },
 }
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja">
-      <body className="bg-gray-950 text-gray-100 min-h-screen">
+      <body className="bg-canvas text-ink min-h-screen antialiased selection:bg-brand-200">
         {children}
       </body>
     </html>

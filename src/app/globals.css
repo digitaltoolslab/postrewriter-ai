@@ -1,3 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: 0.01em;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', system-ui, sans-serif;
+  }
+  ::selection {
+    background-color: #ddd6fe;
+    color: #2d1b4e;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* やわらかいブランド影 */
+  .shadow-soft {
+    box-shadow: 0 1px 2px rgba(45, 27, 78, 0.04), 0 8px 24px rgba(45, 27, 78, 0.06);
+  }
+  .shadow-soft-lg {
+    box-shadow: 0 2px 4px rgba(45, 27, 78, 0.05), 0 18px 48px rgba(45, 27, 78, 0.10);
+  }
+  .shadow-glow {
+    box-shadow: 0 8px 24px rgba(109, 78, 240, 0.28);
+  }
+  .bg-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgba(109, 78, 240, 0.10) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
+
+/* スクロールバーをやわらかく */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c4b5fd #f3f0ff;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #c4b5fd;
+  border-radius: 9999px;
+  border: 2px solid #f3f0ff;
+}
+*::-webkit-scrollbar-track {
+  background-color: #f3f0ff;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.5s ease-out both; }
+.animate-pulse-soft { animation: pulse-soft 1.4s ease-in-out infinite; }

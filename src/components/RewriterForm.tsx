@@ -5,6 +5,14 @@ import { useState } from 'react'
 const PLATFORMS = ['X (Twitter)', 'Instagram', 'LinkedIn', 'Threads', 'TikTok']
 const TONES = ['プロフェッショナル', 'カジュアル', '教育的', 'ユーモア']
 
+const PLATFORM_ICONS: Record<string, string> = {
+  'X (Twitter)': '𝕏',
+  'Instagram': '📷',
+  'LinkedIn': '💼',
+  'Threads': '🧵',
+  'TikTok': '🎵',
+}
+
 interface Props {
   onResults: (results: Record<string, string>, isPro?: boolean) => void
   onLoading: (loading: boolean) => void
@@ -46,85 +54,114 @@ export default function RewriterForm({ onResults, onLoading }: Props) {
     }
   }
 
+  const canSubmit = content.trim().length > 0 && selectedPlatforms.length > 0
+
   return (
-    <div className="bg-gray-900 rounded-2xl border border-gray-800 p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold">コンテンツを変換する</h2>
-        <span className="text-sm text-gray-400 bg-gray-800 px-3 py-1 rounded-full">
-          無料で使い放題（出力に小さなクレジット付き）
+    <div className="rounded-3xl border border-brand-100 bg-white p-6 shadow-soft-lg sm:p-8">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">コンテンツを変換する</h2>
+          <p className="mt-1 text-sm text-ink-soft">下の3つを選んで「生成する」を押すだけ。</p>
+        </div>
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-xs font-bold text-brand-600">
+          🆓 無料で使い放題（出力に小さなクレジット付き）
         </span>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        {/* Input */}
+      <form onSubmit={handleSubmit} className="space-y-7">
+        {/* 入力 */}
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
-            元コンテンツ <span className="text-red-400">*</span>
+          <label className="mb-2 flex items-center gap-2 text-sm font-bold text-ink">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">1</span>
+            元になる文章
+            <span className="text-brand-500">*</span>
           </label>
           <textarea
             value={content}
             onChange={e => setContent(e.target.value)}
-            placeholder="ブログ記事、アイデアメモ、箇条書きなど何でもOK&#10;&#10;例：「フリーランスを始めて3ヶ月。一番大切だと気づいたのは案件管理のルール化。週次レビューを導入したら収益が1.5倍になった。」"
+            placeholder={'ブログ記事、アイデアメモ、箇条書きなど何でもOK\n\n例：「フリーランスを始めて3ヶ月。一番大切だと気づいたのは案件管理のルール化。週次レビューを導入したら収益が1.5倍になった。」'}
             rows={6}
-            className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-sm resize-none focus:outline-none focus:border-brand-500 transition-colors"
+            className="w-full resize-none rounded-2xl border border-brand-100 bg-canvas px-4 py-3.5 text-base leading-relaxed text-ink placeholder:text-ink-muted transition-all focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100"
           />
-          <div className="text-right text-xs text-gray-500 mt-1">{content.length} 文字</div>
+          <div className="mt-1.5 text-right text-xs text-ink-muted">{content.length} 文字</div>
         </div>
 
-        {/* Platforms */}
+        {/* プラットフォーム */}
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">変換先プラットフォーム</label>
-          <div className="flex flex-wrap gap-2">
-            {PLATFORMS.map(p => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => togglePlatform(p)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  selectedPlatforms.includes(p)
-                    ? 'bg-brand-500 text-white'
-                    : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-                }`}
-              >
-                {p}
-              </button>
-            ))}
+          <label className="mb-3 flex items-center gap-2 text-sm font-bold text-ink">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">2</span>
+            変換先のSNS
+            <span className="text-xs font-normal text-ink-muted">（複数選択OK）</span>
+          </label>
+          <div className="flex flex-wrap gap-2.5">
+            {PLATFORMS.map(p => {
+              const active = selectedPlatforms.includes(p)
+              return (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => togglePlatform(p)}
+                  aria-pressed={active}
+                  className={`inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-sm font-bold transition-all active:scale-95 ${
+                    active
+                      ? 'bg-brand-500 text-white shadow-glow'
+                      : 'border border-brand-100 bg-white text-ink-soft hover:border-brand-300 hover:text-brand-600'
+                  }`}
+                >
+                  <span aria-hidden="true">{PLATFORM_ICONS[p] ?? '📱'}</span>
+                  {p}
+                  {active && <span aria-hidden="true" className="ml-0.5">✓</span>}
+                </button>
+              )
+            })}
           </div>
         </div>
 
-        {/* Tone & Language */}
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">トーン</label>
-            <select
-              value={tone}
-              onChange={e => setTone(e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500"
-            >
-              {TONES.map(t => <option key={t} value={t}>{t}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">言語</label>
-            <select
-              value={language}
-              onChange={e => setLanguage(e.target.value as 'ja' | 'en' | 'both')}
-              className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500"
-            >
-              <option value="ja">日本語</option>
-              <option value="en">English</option>
-              <option value="both">日英両方</option>
-            </select>
+        {/* トーン・言語 */}
+        <div>
+          <label className="mb-3 flex items-center gap-2 text-sm font-bold text-ink">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">3</span>
+            トーンと言語
+          </label>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <span className="mb-1.5 block text-xs font-medium text-ink-soft">文章のトーン</span>
+              <select
+                value={tone}
+                onChange={e => setTone(e.target.value)}
+                className="w-full rounded-2xl border border-brand-100 bg-canvas px-4 py-3 text-base text-ink transition-all focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100"
+              >
+                {TONES.map(t => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </div>
+            <div>
+              <span className="mb-1.5 block text-xs font-medium text-ink-soft">出力する言語</span>
+              <select
+                value={language}
+                onChange={e => setLanguage(e.target.value as 'ja' | 'en' | 'both')}
+                className="w-full rounded-2xl border border-brand-100 bg-canvas px-4 py-3 text-base text-ink transition-all focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100"
+              >
+                <option value="ja">日本語</option>
+                <option value="en">English</option>
+                <option value="both">日英両方</option>
+              </select>
+            </div>
           </div>
         </div>
 
         <button
           type="submit"
-          disabled={!content.trim() || selectedPlatforms.length === 0}
-          className="w-full bg-brand-500 hover:bg-brand-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition-colors text-lg"
+          disabled={!canSubmit}
+          className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 py-4 text-lg font-bold text-white shadow-glow transition-all hover:bg-brand-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-brand-200 disabled:shadow-none"
         >
-          ✨ 生成する
+          <span aria-hidden="true">✨</span>
+          投稿文を生成する
         </button>
+        {!canSubmit && (
+          <p className="text-center text-xs text-ink-muted">
+            文章を入力し、SNSを1つ以上選ぶと生成できます。
+          </p>
+        )}
       </form>
     </div>
   )
